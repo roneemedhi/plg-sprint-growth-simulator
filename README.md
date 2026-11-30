@@ -2,7 +2,8 @@
 
 > **Product-led growth (PLG) conversion funnel and A/B experimentation simulator.**
 
-🔗 **Live Portfolio & Sandboxes:** [productbyronee.me](https://productbyronee.me)
+🚀 **Live Interactive Demo:** [Launch App](https://plg-sprint-experimen-o4i9.bolt.host/)  
+🌐 **Full Executive Portfolio:** [productbyronee.me](https://productbyronee.me)
 
 ## Overview
 **PLG-Sprint** allows growth product managers to model acquisition-to-activation funnels, simulate A/B experiment lift, and identify high-leverage onboarding bottlenecks before committing engineering sprints.
