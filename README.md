@@ -1,19 +1,23 @@
-# PLG-Sprint — Growth Product Funnel & A/B Testing Simulator
+# PLG Sprint Growth Simulator
 
-> **Product-led growth (PLG) conversion funnel and A/B experimentation simulator.**
+> Interactive product-led growth simulator for experimenting with funnels, activation, and A/B tests.
 
 🚀 **Live Interactive Demo:** [Launch App](https://plg-sprint-experimen-o4i9.bolt.host/)  
 🌐 **Full Executive Portfolio:** [productbyronee.me](https://productbyronee.me)
 
+---
+
 ## Overview
-**PLG-Sprint** allows growth product managers to model acquisition-to-activation funnels, simulate A/B experiment lift, and identify high-leverage onboarding bottlenecks before committing engineering sprints.
+
+**PLG Sprint Growth Simulator** is an interactive web application designed to support the workflow described above.
 
 ## Key Capabilities
-- **End-to-End PLG Funnel Modeling:** Tracks Signup → Aha! Moment → Activation → Paid Conversion drop-offs.
-- **Experimentation Impact Calculator:** Simulates statistical significance, sample size needs, and downstream ARR impact.
-- **Growth Loop Diagnostics:** Evaluates viral referral coefficients and retention cohorts.
+
+- **Focused Workflow:** Explore product-led growth funnel scenarios.
+- **Useful Decisions:** Experiment with activation and A/B-test assumptions.
+- **Practical Outcomes:** Compare possible growth outcomes interactively.
 
 ## Tech Stack
-- **Frontend:** TypeScript, React, Tailwind CSS
-- **Architecture:** Rapid AI-native 0→1 prototype built by **Ronee Medhi** ([LinkedIn](https://www.linkedin.com/in/roneemedhi))
 
+- **Frontend:** React, TypeScript, Tailwind CSS, Vite
+- **Architecture:** Rapid AI-native 0→1 prototype built by **Ronee Medhi**
