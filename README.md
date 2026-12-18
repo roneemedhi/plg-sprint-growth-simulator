@@ -2,7 +2,7 @@
 
 > Interactive product-led growth simulator for experimenting with funnels, activation, and A/B tests.
 
-🚀 **Live Interactive Demo:** [Launch App](https://plg-sprint-experimen-o4i9.bolt.host/)  
+🚀 **Live Interactive Demo:** [Launch App](https://plgsprint.productbyronee.me)  
 🌐 **Full Executive Portfolio:** [productbyronee.me](https://productbyronee.me)
 
 ---
