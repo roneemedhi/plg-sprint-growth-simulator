@@ -9,6 +9,8 @@ Growth assumptions are easy to argue about and hard to visualise. This simulator
 
 ![PLG Sprint Growth Simulator live demo home screen](docs/preview-desktop.jpg)
 
+![Phone preview](docs/preview-phone.jpg)
+
 ## Overview
 
 PLG Sprint Growth Simulator is an interactive web application for exploring product-led growth funnel scenarios before committing to a real experiment.
