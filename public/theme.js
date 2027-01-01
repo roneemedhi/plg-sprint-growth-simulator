@@ -32,5 +32,16 @@
   });
   document.addEventListener('DOMContentLoaded', function () {
     window.__applyTheme(theme);
+    // React renders the toggle after DOMContentLoaded; sync its label and
+    // aria-pressed once it appears.
+    if (!document.querySelector('[data-theme-toggle]') && window.MutationObserver) {
+      var obs = new MutationObserver(function () {
+        if (document.querySelector('[data-theme-toggle]')) {
+          obs.disconnect();
+          window.__applyTheme(root.dataset.theme);
+        }
+      });
+      obs.observe(document.documentElement, { childList: true, subtree: true });
+    }
   });
 })();
