@@ -63,7 +63,7 @@ export function FunnelChart({ stepCounts, stepNames, stepRates, accent }: Props)
                 style={{ width: `${Math.max(2, widthPct)}%` }}
               />
               <div className="absolute inset-0 flex items-center justify-between px-2.5">
-                <span className="text-[10px] font-medium uppercase tracking-wider text-white/90">
+                <span className={`text-[10px] font-semibold uppercase tracking-wider ${widthPct > 14 ? `text-white ${colors.bar} rounded px-1` : "text-neutral-900"}`} style={widthPct > 14 ? undefined : { marginLeft: `calc(${Math.max(2, widthPct)}% + 2px)` }}>
                   {widthPct.toFixed(0)}%
                 </span>
               </div>

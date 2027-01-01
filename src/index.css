@@ -3,18 +3,18 @@
 @tailwind utilities;
 
 :root {
-  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
 body {
-  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
 .font-mono,
 .tabular-nums {
-  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   font-variant-numeric: tabular-nums;
 }
 
@@ -23,3 +23,39 @@ input[type="range"] {
   appearance: none;
   background: transparent;
 }
+
+/* Batch 9 UI/UX audit, 1 Jan 2027: AA light/dark, flat funnel, no 3D.
+   Neutral utility colours are remapped per theme so every label stays
+   readable; the layout and emerald accent are unchanged. */
+:root{color-scheme:light}
+[data-theme="dark"]{color-scheme:dark}
+html,body{overflow-x:clip}
+.text-neutral-400{color:#525252}
+.text-neutral-500{color:#525252}
+.bg-emerald-600{background-color:#047857}
+.text-emerald-700{color:#065f46}
+button,a,input,select{min-height:44px}
+input[type="range"]{min-height:48px}
+:focus-visible{outline:3px solid #047857;outline-offset:2px}
+[data-theme="dark"] body{background:#101216}
+[data-theme="dark"] .bg-neutral-50{background-color:#101216}
+[data-theme="dark"] .bg-white{background-color:#1a1d23}
+[data-theme="dark"] .bg-white\/80{background-color:rgba(16,18,22,.92)}
+[data-theme="dark"] .bg-neutral-100{background-color:#262a33}
+[data-theme="dark"] .bg-neutral-200{background-color:#333945}
+[data-theme="dark"] .bg-neutral-50\/60,[data-theme="dark"] .bg-neutral-50\/50{background-color:#15181e}
+[data-theme="dark"] .bg-neutral-900{background-color:#e8eaee}
+[data-theme="dark"] .bg-emerald-50{background-color:#0d2b21}
+[data-theme="dark"] .bg-emerald-600{background-color:#34d399}
+[data-theme="dark"] .text-neutral-900{color:#f2f4f7}
+[data-theme="dark"] .text-neutral-800{color:#e8eaee}
+[data-theme="dark"] .text-neutral-600{color:#c9ced8}
+[data-theme="dark"] .text-neutral-500,[data-theme="dark"] .text-neutral-400{color:#b7bdc9}
+[data-theme="dark"] .text-emerald-700{color:#6ee7b7}
+[data-theme="dark"] .text-rose-600{color:#fda4af}
+[data-theme="dark"] .text-white{color:#0b241a}
+[data-theme="dark"] .border-neutral-200,[data-theme="dark"] .border-neutral-100{border-color:#3a404d}
+[data-theme="dark"] .border-emerald-200{border-color:#14532d}
+[data-theme="dark"] .border-neutral-900{border-color:#e8eaee}
+[data-theme="dark"] .hover\:bg-neutral-50:hover{background-color:#262a33}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}

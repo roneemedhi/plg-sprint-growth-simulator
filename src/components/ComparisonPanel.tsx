@@ -44,7 +44,7 @@ export function ComparisonPanel({ comparison, convA, convB, visitors }: Props) {
   return (
     <div className="space-y-4">
       <div className={`flex items-center justify-between rounded-lg border px-4 py-3 ${verdictColor}`}>
-        <span className="text-[11px] font-medium uppercase tracking-wider opacity-70">Verdict</span>
+        <span className="text-[11px] font-medium uppercase tracking-wider">Verdict</span>
         <span className="font-mono text-sm font-semibold">{comparison.verdict}</span>
       </div>
 
