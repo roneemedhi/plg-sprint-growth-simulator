@@ -23,13 +23,14 @@
       if (label) label.textContent = next === 'dark' ? 'Light' : 'Dark';
     });
   };
+  // Delegated click: React renders the toggle after DOMContentLoaded,
+  // so direct binding at DOMContentLoaded would miss it.
+  document.addEventListener('click', function (e) {
+    var b = e.target && e.target.closest ? e.target.closest('[data-theme-toggle]') : null;
+    if (!b) return;
+    window.__applyTheme(root.dataset.theme === 'dark' ? 'light' : 'dark');
+  });
   document.addEventListener('DOMContentLoaded', function () {
-    document.querySelectorAll('[data-theme-toggle]').forEach(function (b) {
-      if (b.dataset.themeBound) return; b.dataset.themeBound = '1';
-      b.addEventListener('click', function () {
-        window.__applyTheme(root.dataset.theme === 'dark' ? 'light' : 'dark');
-      });
-    });
     window.__applyTheme(theme);
   });
 })();
