@@ -45,7 +45,7 @@ export function AnimatedSlider({ value, min, max, step = 1, onChange, format }: 
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [value]);
 
-  const pct = ((display - min) / (max - min)) * 100;
+  const pct = Math.min(100, Math.max(0, ((display - min) / (max - min)) * 100));
   const fmt = format ?? ((v: number) => v.toFixed(0));
 
   return (
@@ -55,7 +55,8 @@ export function AnimatedSlider({ value, min, max, step = 1, onChange, format }: 
           {fmt(display2)}
         </span>
       </div>
-      <div className="relative h-1.5 rounded-full bg-neutral-200">
+      <div className="relative flex h-12 items-center">
+        <div className="relative h-1.5 w-full rounded-full bg-neutral-200">
         <div
           className="absolute inset-y-0 left-0 rounded-full bg-neutral-900 transition-none"
           style={{ width: `${pct}%` }}
@@ -64,6 +65,7 @@ export function AnimatedSlider({ value, min, max, step = 1, onChange, format }: 
           className="absolute top-1/2 h-3.5 w-3.5 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white bg-neutral-900 shadow-md"
           style={{ left: `${pct}%` }}
         />
+        </div>
         <input
           type="range"
           min={min}
@@ -71,7 +73,7 @@ export function AnimatedSlider({ value, min, max, step = 1, onChange, format }: 
           step={step}
           value={value}
           onChange={(e) => onChange(Number(e.target.value))}
-          className="absolute inset-0 h-full w-full cursor-pointer opacity-0"
+          className="absolute inset-0 h-12 w-full cursor-pointer opacity-0" aria-label="Slider value"
         />
       </div>
     </div>

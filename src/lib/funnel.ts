@@ -16,14 +16,38 @@ const stepNames = ["Visit", "Signup", "Activate", "Engage", "Convert"];
 
 export const defaultStepNames = stepNames;
 
-export function computeFunnel(config: FunnelConfig): FunnelResult {
+// Numeric guard: visitors limited to 0 to 1,000,000 and step rates to
+// 0 to 100 percent in this planner, limits explained beside the sliders.
+export const MAX_INPUT = 1000000;
+export function clampNumber(value: number, min = 0, max = MAX_INPUT): number {
+  const n = Number(value);
+  return Math.min(max, Math.max(min, Number.isFinite(n) ? n : min));
+}
+export function sanitizeConfig(config: FunnelConfig): { config: FunnelConfig; notes: string[] } {
+  const notes: string[] = [];
+  const rawVisitors = Number(config && config.visitors);
+  const visitors = clampNumber(rawVisitors, 0, MAX_INPUT);
+  if (!Number.isFinite(rawVisitors) || rawVisitors !== visitors)
+    notes.push(`Visitors were limited to ${visitors} (allowed 0 to 1,000,000 in this planner).`);
+  const stepRates = (Array.isArray(config && config.stepRates) ? config.stepRates : []).map((rate) => {
+    const raw = Number(rate);
+    const used = clampNumber(raw, 0, 100);
+    if (!Number.isFinite(raw) || raw !== used)
+      notes.push(`A step rate was limited to ${used} percent (allowed 0 to 100 in this planner).`);
+    return used;
+  });
+  return { config: { visitors, stepRates, stepNames: config.stepNames }, notes };
+}
+
+export function computeFunnel(input: FunnelConfig): FunnelResult {
+  const { config } = sanitizeConfig(input);
   const counts: number[] = [config.visitors];
   for (let i = 0; i < config.stepRates.length; i++) {
     const prev = counts[i];
     counts.push(Math.round(prev * (config.stepRates[i] / 100)));
   }
   const stepRates = config.stepRates;
-  const totalConversion = (counts[counts.length - 1] / config.visitors) * 100;
+  const totalConversion = config.visitors > 0 ? (counts[counts.length - 1] / config.visitors) * 100 : 0;
   const aov = 49;
   const revenue = counts[counts.length - 1] * aov;
   return { stepCounts: counts, stepRates, totalConversion, revenue, aov };
@@ -59,7 +83,8 @@ function normalCdf(z: number): number {
   return 0.5 * (1 + erf(z / Math.sqrt(2)));
 }
 
-export function compare(a: FunnelResult, b: FunnelResult, visitors: number): Comparison {
+export function compare(a: FunnelResult, b: FunnelResult, rawVisitors: number): Comparison {
+  const visitors = Math.max(1, clampNumber(rawVisitors, 0, MAX_INPUT));
   const convA = a.stepCounts[a.stepCounts.length - 1];
   const convB = b.stepCounts[b.stepCounts.length - 1];
   const rateA = convA / visitors;

@@ -65,8 +65,17 @@ function App() {
               Live recalculation
             </span>
             <button
+              type="button"
+              data-theme-toggle
+              aria-pressed="false"
+              aria-label="Switch to dark theme"
+              className="flex min-h-[48px] items-center gap-1.5 rounded-lg border border-neutral-200 px-3 py-1.5 text-xs font-medium text-neutral-600 transition hover:bg-neutral-50"
+            >
+              <span data-theme-label>Dark</span>
+            </button>
+            <button
               onClick={reset}
-              className="flex items-center gap-1.5 rounded-lg border border-neutral-200 px-3 py-1.5 text-xs font-medium text-neutral-600 transition hover:bg-neutral-50"
+              className="flex min-h-[48px] items-center gap-1.5 rounded-lg border border-neutral-200 px-3 py-1.5 text-xs font-medium text-neutral-600 transition hover:bg-neutral-50"
             >
               <RotateCcw className="h-3.5 w-3.5" />
               Reset
@@ -126,7 +135,7 @@ function App() {
         </section>
 
         <footer className="mt-6 pb-6 text-center text-[11px] text-neutral-400">
-          PLG-Sprint Sandbox · Conversion math recalculated on every slider move · No data leaves your browser
+          PLG-Sprint Sandbox · Visitors are limited to 1,000 to 50,000 a month and step rates to 1 to 95 percent on the sliders, inside the 0 to 1,000,000 guard · No data leaves your browser
         </footer>
       </main>
     </div>
@@ -218,7 +227,10 @@ function DualChart({
                 className="absolute inset-y-0 left-0 rounded-md bg-neutral-900"
                 style={{ width: `${Math.max(2, wA)}%` }}
               />
-              <span className="absolute inset-0 flex items-center pl-2 text-[10px] font-medium text-white/90">
+              <span
+                className={`absolute flex items-center text-[10px] font-semibold ${wA > 22 ? "left-2 top-1/2 -translate-y-1/2 rounded bg-neutral-900 px-1 text-white" : "inset-0 text-neutral-900"}`}
+                style={wA > 22 ? undefined : { paddingLeft: `calc(${Math.max(2, wA)}% + 6px)` }}
+              >
                 {resultA.stepCounts[i].toLocaleString()}
               </span>
             </div>
@@ -227,7 +239,10 @@ function DualChart({
                 className="absolute inset-y-0 left-0 rounded-md bg-emerald-600"
                 style={{ width: `${Math.max(2, wB)}%` }}
               />
-              <span className="absolute inset-0 flex items-center pl-2 text-[10px] font-medium text-white/90">
+              <span
+                className={`absolute flex items-center text-[10px] font-semibold ${wB > 22 ? "left-2 top-1/2 -translate-y-1/2 rounded bg-emerald-600 px-1 text-white" : "inset-0 text-neutral-900"}`}
+                style={wB > 22 ? undefined : { paddingLeft: `calc(${Math.max(2, wB)}% + 6px)` }}
+              >
                 {resultB.stepCounts[i].toLocaleString()}
               </span>
             </div>
